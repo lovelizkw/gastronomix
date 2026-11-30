@@ -1,4 +1,5 @@
 import { AppNav } from "@/components/app-nav";
+import { PageDecor } from "@/components/page-decor";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { FormEvent, useEffect, useState } from "react";
 import { RedirectToSignIn } from "@/lib/auth/gates";
@@ -74,8 +75,9 @@ function GrowPage() {
   }
 
   return (
-    <main className="min-h-svh bg-cream">
+    <main className="relative min-h-svh overflow-hidden bg-cream">
       <AppNav />
+      <PageDecor />
 
       <div className="mx-auto max-w-3xl px-5 py-10">
         <p className="text-xs uppercase tracking-[0.3em] text-sage-deep">Шеф-ИИ</p>

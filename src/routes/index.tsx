@@ -109,40 +109,8 @@ function Home() {
   );
 }
 
-/** Круглый вращающийся стикер с текстом по окружности (CROISSANT LAB). */
-function BadgeStamp() {
-  return (
-    <div className="gx-spin relative size-28">
-      <svg viewBox="0 0 100 100" className="size-full">
-        <defs>
-          <path id="badge-circle" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
-        </defs>
-        <circle cx="50" cy="50" r="49" className="fill-paper" />
-        <circle cx="50" cy="50" r="49" fill="none" stroke="#6f9b3c" strokeWidth="1.5" />
-        <text className="fill-sage-deep" style={{ fontSize: "10.5px", letterSpacing: "2.5px", fontWeight: 600 }}>
-          <textPath href="#badge-circle">СВЕЖО · ПО-ДОМАШНЕМУ · ПО СЧЁТУ ·</textPath>
-        </text>
-        <text x="50" y="57" textAnchor="middle" style={{ fontSize: "22px" }} className="fill-sage-deep">
-          ❋
-        </text>
-      </svg>
-    </div>
-  );
-}
-
-/** Волнистый разделитель секций (деталь CROISSANT LAB). */
-function WaveDivider({ flip = false, fill = "bg-sage-deep/10" }: { flip?: boolean; fill?: string }) {
-  return (
-    <div className={`relative h-16 overflow-hidden ${flip ? "rotate-180" : ""}`}>
-      <svg viewBox="0 0 1440 64" preserveAspectRatio="none" className="h-full w-full">
-        <path
-          d="M0,32 C240,64 480,0 720,32 C960,64 1200,0 1440,32 L1440,64 L0,64 Z"
-          className={fill}
-        />
-      </svg>
-    </div>
-  );
-}
+/** Круглый вращающийся стикер и волна — общие компоненты (page-decor). */
+import { BadgeStamp, WaveDivider } from "@/components/page-decor";
 
 /** Герой в стиле Calorai/FatSecret: крупный заголовок + макет телефона. */
 function Hero() {

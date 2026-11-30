@@ -1,4 +1,5 @@
 import { AppNav } from "@/components/app-nav";
+import { PageDecor } from "@/components/page-decor";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { RedirectToSignIn } from "@/lib/auth/gates";
@@ -78,8 +79,9 @@ function ShoppingPage() {
   }
 
   return (
-    <main className="min-h-svh bg-cream">
+    <main className="relative min-h-svh overflow-hidden bg-cream">
       <AppNav />
+      <PageDecor />
 
       <div className="mx-auto max-w-3xl px-5 py-10">
         <div className="flex flex-wrap items-end justify-between gap-4">

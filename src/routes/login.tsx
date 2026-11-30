@@ -2,6 +2,7 @@ import { createFileRoute, Link, Navigate, useNavigate } from "@tanstack/react-ro
 import { FormEvent, useState } from "react";
 import { GROK_PROVIDERS, authClient, authEnabled, signIn } from "@/lib/auth/client";
 import { SiteNav } from "@/components/site-nav";
+import { BadgeStamp, PageDecor } from "@/components/page-decor";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 
 export const Route = createFileRoute("/login")({ component: Login });
@@ -13,7 +14,7 @@ function Login() {
   const [busy, setBusy] = useState(false);
 
   if (isPending) {
-    return <main className="min-h-svh bg-lilac" />;
+    return <main className="min-h-svh bg-cream" />;
   }
   if (user) {
     return <Navigate to="/kitchen" />;
@@ -37,19 +38,26 @@ function Login() {
   }
 
   return (
-    <main className="relative min-h-svh bg-lilac">
+    <main className="relative min-h-svh overflow-hidden bg-cream">
+      <PageDecor />
       <SiteNav />
-      <div className="mx-auto grid min-h-svh max-w-6xl items-center gap-10 px-5 py-24 md:grid-cols-2 md:px-10">
-        <div>
-          <p className="font-serif text-lg">С возвращением</p>
-          <h1 className="mt-2 font-display text-section font-light leading-[0.85] tracking-tight text-cream">
+      <div className="relative mx-auto grid min-h-svh max-w-6xl items-center gap-10 px-5 py-24 md:grid-cols-2 md:px-10">
+        <div className="relative">
+          <span className="inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-xs font-medium text-muted shadow-sm">
+            <span className="size-2 rounded-full bg-sage-deep" />
+            С возвращением
+          </span>
+          <h1 className="mt-4 font-display text-6xl font-light leading-[0.85] tracking-tight text-ink md:text-7xl">
             ВХОД
           </h1>
-          <p className="mt-6 max-w-sm text-sm leading-relaxed text-ink/80">
-            Войдите, чтобы открыть холодильник, каталог рецептов и свои блюда.
+          <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted">
+            Войдите, чтобы открыть холодильник, каталог 100 рецептов и свои блюда.
           </p>
+          <div className="gx-float-slow mt-10 hidden md:block">
+            <BadgeStamp />
+          </div>
         </div>
-        <div className="rounded-lg bg-cream p-6 shadow-sm md:p-8">
+        <div className="relative rounded-2xl bg-paper p-6 shadow-xl md:p-8">
           {authEnabled ? (
             <div className="mb-6 grid gap-2">
               {GROK_PROVIDERS.map((p) => (
@@ -57,7 +65,7 @@ function Login() {
                   key={p.providerId}
                   type="button"
                   onClick={() => signIn(p.providerId, { callbackURL: "/kitchen" })}
-                  className="min-h-12 w-full rounded-full border border-line bg-paper font-medium"
+                  className="min-h-12 w-full rounded-full border border-line bg-cream font-medium transition-transform hover:scale-[1.02]"
                 >
                   Войти через {p.label}
                 </button>
@@ -73,7 +81,7 @@ function Login() {
                 name="email"
                 type="email"
                 required
-                className="min-h-12 w-full rounded-md border border-line bg-paper px-4 text-base outline-none ring-ink/20 focus:ring-2"
+                className="min-h-12 w-full rounded-full border border-line bg-cream px-4 text-base outline-none ring-sage-deep/30 focus:ring-2"
               />
             </label>
             <label className="mb-4 block">
@@ -82,14 +90,14 @@ function Login() {
                 name="password"
                 type="password"
                 required
-                className="min-h-12 w-full rounded-md border border-line bg-paper px-4 text-base outline-none ring-ink/20 focus:ring-2"
+                className="min-h-12 w-full rounded-full border border-line bg-cream px-4 text-base outline-none ring-sage-deep/30 focus:ring-2"
               />
             </label>
             {error ? <p className="mt-2 text-sm text-blush-deep">{error}</p> : null}
             <button
               type="submit"
               disabled={busy}
-              className="mt-6 min-h-12 w-full rounded-full bg-ink text-cream disabled:opacity-60"
+              className="mt-6 min-h-12 w-full rounded-full bg-ink text-cream transition-transform hover:scale-[1.02] disabled:opacity-60"
             >
               {busy ? "Входим…" : "Войти"}
             </button>

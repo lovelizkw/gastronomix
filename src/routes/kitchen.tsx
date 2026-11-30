@@ -1,4 +1,5 @@
 import { AppNav } from "@/components/app-nav";
+import { PageDecor } from "@/components/page-decor";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChangeEvent, FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { RedirectToSignIn } from "@/lib/auth/gates";
@@ -361,8 +362,9 @@ function KitchenPage() {
   }
 
   return (
-    <main className="min-h-svh bg-cream">
+    <main className="relative min-h-svh overflow-hidden bg-cream">
       <AppNav />
+      <PageDecor />
 
       <div className="mx-auto max-w-5xl px-5 py-10">
         <div className="mb-8 flex flex-wrap gap-2">

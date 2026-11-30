@@ -189,7 +189,7 @@ function PreferencesPage() {
   }
 
   return (
-    <main className="min-h-svh bg-cream">
+    <main className="relative min-h-svh overflow-hidden bg-cream">
       <header className="flex items-center justify-between bg-ink px-5 py-4 text-cream">
         <Link to="/" className="font-display text-sm tracking-[0.28em] uppercase">
           Gastronomix
