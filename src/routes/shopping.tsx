@@ -1,3 +1,4 @@
+import { AppNav } from "@/components/app-nav";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { RedirectToSignIn } from "@/lib/auth/gates";
@@ -78,28 +79,7 @@ function ShoppingPage() {
 
   return (
     <main className="min-h-svh bg-cream">
-      <header className="flex items-center justify-between bg-ink px-5 py-4 text-cream">
-        <Link to="/" className="font-display text-sm tracking-[0.28em] uppercase">
-          Gastronomix
-        </Link>
-        <nav className="flex items-center gap-2 text-sm">
-          <Link
-            to="/kitchen"
-            className="min-h-11 rounded-full border border-cream/40 px-4 py-2 text-cream"
-          >
-            Кухня
-          </Link>
-          <Link
-            to="/menu"
-            className="min-h-11 rounded-full border border-cream/40 px-4 py-2 text-cream"
-          >
-            Меню
-          </Link>
-          <Link to="/shopping" className="min-h-11 rounded-full bg-cream px-4 py-2 text-ink">
-            Покупки
-          </Link>
-        </nav>
-      </header>
+      <AppNav />
 
       <div className="mx-auto max-w-3xl px-5 py-10">
         <div className="flex flex-wrap items-end justify-between gap-4">

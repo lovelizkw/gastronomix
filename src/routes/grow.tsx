@@ -1,3 +1,4 @@
+import { AppNav } from "@/components/app-nav";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { FormEvent, useEffect, useState } from "react";
 import { RedirectToSignIn } from "@/lib/auth/gates";
@@ -74,17 +75,7 @@ function GrowPage() {
 
   return (
     <main className="min-h-svh bg-cream">
-      <header className="flex items-center justify-between bg-ink px-5 py-4 text-cream">
-        <Link to="/" className="font-display text-sm tracking-[0.28em] uppercase">
-          Gastronomix
-        </Link>
-        <Link
-          to="/kitchen"
-          className="min-h-11 rounded-full bg-cream px-4 py-2 text-sm text-ink"
-        >
-          Кухня
-        </Link>
-      </header>
+      <AppNav />
 
       <div className="mx-auto max-w-3xl px-5 py-10">
         <p className="text-xs uppercase tracking-[0.3em] text-sage-deep">Шеф-ИИ</p>

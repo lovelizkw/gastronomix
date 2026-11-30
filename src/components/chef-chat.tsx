@@ -62,45 +62,45 @@ export function ChefChat() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-5 right-5 z-30 min-h-12 rounded-full bg-ink px-5 text-sm font-medium text-cream shadow-lg"
+        className="fixed bottom-5 right-5 z-30 min-h-12 rounded-full bg-ink px-6 text-sm font-medium text-cream shadow-lg"
       >
         {open ? "Закрыть чат" : "Спросить шефа"}
       </button>
 
       {open ? (
-        <div className="fixed bottom-20 right-5 z-30 flex max-h-[70vh] w-[min(92vw,360px)] flex-col rounded-lg bg-cream shadow-xl">
-          <div className="rounded-t-lg bg-ink px-4 py-3 text-cream">
-            <p className="font-serif text-lg">Шеф-ИИ</p>
+        <div className="fixed bottom-20 right-5 z-30 flex h-[78vh] max-h-[78vh] w-[min(94vw,460px)] flex-col rounded-2xl bg-cream shadow-2xl">
+          <div className="rounded-t-2xl bg-ink px-5 py-4 text-cream">
+            <p className="font-serif text-2xl">Шеф-ИИ</p>
             <p className="text-xs text-cream/70">знает ваш холодильник и каталог</p>
           </div>
-          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto p-4">
+          <div ref={listRef} className="flex-1 space-y-4 overflow-y-auto p-5">
             {messages.map((m, i) => (
               <p
                 key={i}
-                className={`rounded-md px-3 py-2 text-sm leading-relaxed ${
-                  m.role === "user" ? "ml-8 bg-sage/50 text-ink" : "mr-4 bg-paper text-ink"
+                className={`rounded-xl px-4 py-3 text-[15px] leading-relaxed ${
+                  m.role === "user" ? "ml-10 bg-sage/50 text-ink" : "mr-6 bg-paper text-ink"
                 }`}
               >
                 {m.content}
               </p>
             ))}
-            {busy ? <p className="mr-4 bg-paper px-3 py-2 text-sm text-muted">Шеф печатает…</p> : null}
+            {busy ? <p className="mr-6 bg-paper px-4 py-3 text-[15px] text-muted">Шеф печатает…</p> : null}
             {error ? <p className="text-xs text-red-700">{error}</p> : null}
           </div>
-          <form onSubmit={onSend} className="flex gap-2 border-t border-line p-3">
+          <form onSubmit={onSend} className="flex gap-2 border-t border-line p-4">
             <input
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder="Например: что приготовить на ужин?"
-              className="min-h-11 flex-1 rounded-md border border-line bg-paper px-3 text-sm"
+              className="min-h-12 flex-1 rounded-full border border-line bg-paper px-4 text-[15px]"
               maxLength={500}
             />
             <button
               type="submit"
               disabled={busy || draft.trim().length === 0}
-              className="min-h-11 rounded-full bg-ink px-4 text-sm font-medium text-cream disabled:opacity-40"
+              className="min-h-12 rounded-full bg-ink px-5 text-sm font-medium text-cream disabled:opacity-40"
             >
-              →
+              Отправить
             </button>
           </form>
         </div>

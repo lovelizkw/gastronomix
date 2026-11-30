@@ -1,8 +1,8 @@
+import { AppNav } from "@/components/app-nav";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChangeEvent, FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { RedirectToSignIn } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
-import { KitchenUser } from "@/components/site-nav";
 import {
   addProduct,
   addProductsBulk,
@@ -24,7 +24,6 @@ import {
 import { importRecipeWithLlm } from "@/lib/llm-api";
 import { matchInfo, matchRecipes } from "@/lib/recipes";
 import { ChefChat } from "@/components/chef-chat";
-
 export const Route = createFileRoute("/kitchen")({ component: KitchenPage });
 
 /** Значения формы рецепта, которые отправляются на сервер. */
@@ -109,6 +108,58 @@ function recipeToFormValues(r: RecipeRow): RecipeFormValues {
   };
 }
 
+/** Приветственная экскурсия: показывается один раз на аккаунт. */
+function Tour({ userId, onClose }: { userId: string; onClose: () => void }) {
+  const steps = [
+    { t: "Холодильник", d: "Добавьте продукты: вручную, пресетом «Базовый набор» или вставьте список из чека. Свежесть подсвечивается светофором." },
+    { t: "Рецепты", d: "100 блюд по категориям: баннер-поиск, плитки «Завтрак…Десерты», у каждого — граммовки, шаги и КБЖУ." },
+    { t: "Меню и покупки", d: "Соберите неделю в планировщике — список покупок соберётся сам и его можно распечатать." },
+    { t: "Шеф-ИИ", d: "Кнопка «Спросить шефа» снизу справа: подскажет блюдо, замену ингредиента. В «ИИ-каталоге» — генерация новых рецептов." },
+    { t: "Я приготовил это", d: "После готовки списывает граммовки из холодильника — и считает аналитику «Ноль отходов» в профиле." },
+  ];
+  const [step, setStep] = useState(0);
+  const last = step === steps.length - 1;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-5">
+      <div className="w-full max-w-lg rounded-2xl bg-cream p-8 shadow-2xl">
+        <p className="text-xs uppercase tracking-[0.25em] text-sage-deep">
+          Добро пожаловать в Gastronomix
+        </p>
+        <h2 className="mt-3 font-serif text-3xl">{steps[step].t}</h2>
+        <p className="mt-3 min-h-20 text-sm leading-relaxed text-muted">{steps[step].d}</p>
+        <div className="mt-6 flex items-center justify-between">
+          <div className="flex gap-1.5">
+            {steps.map((_, i) => (
+              <span
+                key={i}
+                className={`size-2 rounded-full ${i === step ? "bg-sage-deep" : "bg-line"}`}
+              />
+            ))}
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-h-11 rounded-full px-4 text-sm text-muted underline"
+            >
+              Пропустить
+            </button>
+            <button
+              type="button"
+              onClick={() => (last ? onClose() : setStep((s) => s + 1))}
+              className="min-h-11 rounded-full bg-ink px-6 text-sm font-medium text-cream"
+            >
+              {last ? "За работу" : "Дальше"}
+            </button>
+          </div>
+        </div>
+        <p className="mt-4 text-[10px] text-muted">Подсказка видна только вам и один раз.</p>
+      </div>
+    </div>
+  );
+}
+
 function KitchenPage() {
   const { user, isPending } = useCurrentUserState();
   const userId = user?.id ?? null;
@@ -123,6 +174,19 @@ function KitchenPage() {
   const [pasteOpen, setPasteOpen] = useState(false);
   const [editing, setEditing] = useState<RecipeRow | null>(null);
   const [menu, setMenu] = useState<MenuSlot[]>([]);
+  // Экскурсия по приложению — один раз на аккаунт (флаг в localStorage).
+  const [tour, setTour] = useState<{ userId: string } | null>(null);
+
+  useEffect(() => {
+    if (!userId || tour) return;
+    if (localStorage.getItem(`gx-tour-${userId}`)) return;
+    setTour({ userId });
+  }, [userId, tour]);
+
+  function closeTour() {
+    if (tour) localStorage.setItem(`gx-tour-${tour.userId}`, "1");
+    setTour(null);
+  }
 
   // Зависимость — строковый id, а не объект user: useCurrentUserState
   // возвращает новый объект на каждый рендер, и эффект зацикливался.
@@ -298,48 +362,7 @@ function KitchenPage() {
 
   return (
     <main className="min-h-svh bg-cream">
-      <header className="flex items-center justify-between bg-ink px-5 py-4 text-cream">
-        <Link to="/" className="font-display text-sm tracking-[0.28em] uppercase">
-          Gastronomix
-        </Link>
-        <nav className="flex items-center gap-2 text-sm">
-          <Link to="/kitchen" className="min-h-11 rounded-full bg-cream px-4 py-2 text-ink">
-            Кухня
-          </Link>
-          <Link
-            to="/menu"
-            className="min-h-11 rounded-full border border-cream/40 px-4 py-2 text-cream"
-          >
-            Меню
-          </Link>
-          <Link
-            to="/shopping"
-            className="min-h-11 rounded-full border border-cream/40 px-4 py-2 text-cream"
-          >
-            Покупки
-          </Link>
-          <Link
-            to="/builder"
-            className="min-h-11 rounded-full border border-cream/40 px-4 py-2 text-cream"
-          >
-            Конструктор
-          </Link>
-          <Link
-            to="/grow"
-            className="min-h-11 rounded-full border border-blush/60 bg-blush/20 px-4 py-2 text-cream"
-            title="Расширить каталог с помощью ИИ"
-          >
-            ИИ-каталог
-          </Link>
-          <Link
-            to="/profile"
-            className="min-h-11 rounded-full border border-cream/40 px-4 py-2 text-cream"
-          >
-            Профиль
-          </Link>
-          <KitchenUser />
-        </nav>
-      </header>
+      <AppNav />
 
       <div className="mx-auto max-w-5xl px-5 py-10">
         <div className="mb-8 flex flex-wrap gap-2">
@@ -516,6 +539,7 @@ function KitchenPage() {
         </div>
       ) : null}
       <ChefChat />
+      {tour ? <Tour userId={tour.userId} onClose={closeTour} /> : null}
     </main>
   );
 }

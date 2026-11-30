@@ -1,3 +1,4 @@
+import { AppNav } from "@/components/app-nav";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { FormEvent, useEffect, useState } from "react";
 import {
@@ -104,22 +105,7 @@ function ProfilePage() {
 
   return (
     <main className="min-h-svh bg-cream">
-      <header className="flex items-center justify-between bg-ink px-5 py-4 text-cream">
-        <Link to="/" className="font-display text-sm tracking-[0.28em] uppercase">
-          Gastronomix
-        </Link>
-        <nav className="flex items-center gap-2 text-sm">
-          <Link
-            to="/kitchen"
-            className="min-h-11 rounded-full border border-cream/40 px-4 py-2 text-cream"
-          >
-            Кухня
-          </Link>
-          <Link to="/profile" className="min-h-11 rounded-full bg-cream px-4 py-2 text-ink">
-            Профиль
-          </Link>
-        </nav>
-      </header>
+      <AppNav />
 
       <div className="mx-auto max-w-4xl px-5 py-10">
         <h1 className="font-display text-5xl font-light tracking-tight text-sage-deep md:text-7xl">
