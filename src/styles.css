@@ -128,3 +128,27 @@
   box-shadow: 0 18px 40px -18px rgb(28 25 23 / 0.35);
 }
 
+
+/* Бегущая строка в стиле кофейных лендингов */
+@keyframes gx-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.gx-marquee {
+  animation: gx-marquee 28s linear infinite;
+}
+/* Плавное появление блоков при скролле */
+.gx-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.gx-reveal.gx-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Кольцо прогресса КБЖУ */
+.gx-ring {
+  background: conic-gradient(#7e9854 calc(var(--p) * 1%), #f6f1e8 0);
+}
+
