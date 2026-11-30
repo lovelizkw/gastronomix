@@ -790,6 +790,30 @@ export const updateProfile = createServerFn({ method: "POST" })
     return rows[0] ? { id: rows[0].id, name: rows[0].name, email: rows[0].email } : null;
   });
 
+/**
+ * Удаляет аккаунт со всеми данными: продукты, рецепты, избранное,
+ * предпочтения, план меню, историю чата и аналитику, сессии и саму
+ * учётную запись. Действие необратимо.
+ */
+export const deleteAccount = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .handler(async ({ context }) => {
+    const sql = await getSql();
+    const uid = context.userId;
+    await sql`delete from menu_plan where user_id = ${uid}`;
+    await sql`delete from chat_messages where user_id = ${uid}`;
+    await sql`delete from product_events where user_id = ${uid}`;
+    await sql`delete from cook_log where user_id = ${uid}`;
+    await sql`delete from favorites where user_id = ${uid}`;
+    await sql`delete from products where user_id = ${uid}`;
+    await sql`delete from user_preferences where user_id = ${uid}`;
+    await sql`delete from recipes where user_id = ${uid}`;
+    await sql`delete from "session" where "userId" = ${uid}`;
+    await sql`delete from "account" where "userId" = ${uid}`;
+    await sql`delete from "user" where id = ${uid}`;
+    return { ok: true as const };
+  });
+
 /* ============================ Предпочтения ============================ */
 
 const preferencesSchema = z.object({

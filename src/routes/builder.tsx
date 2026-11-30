@@ -25,7 +25,8 @@ function BuilderPage() {
   const { user, isPending } = useCurrentUserState();
   const userId = user?.id ?? null;
   const [products, setProducts] = useState<ProductRow[]>([]);
-  const [picks, setPicks] = useState<Record<number, string | null>>({});
+  // Мультивыбор: в каждом слоте можно выбрать несколько продуктов.
+  const [picks, setPicks] = useState<Record<number, string[]>>({});
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -52,11 +53,9 @@ function BuilderPage() {
 
   const chosen = useMemo(
     () =>
-      SLOTS.map((slot, i) => {
-        const name = picks[i];
-        if (!name) return null;
-        return { slot, name, grams: slot.grams };
-      }).filter(Boolean) as { slot: Slot; name: string; grams: number }[],
+      SLOTS.flatMap((slot, i) =>
+        (picks[i] ?? []).map((name) => ({ slot, name, grams: slot.grams })),
+      ),
     [picks],
   );
 
@@ -133,33 +132,41 @@ function BuilderPage() {
                 <h2 className="font-serif text-xl">
                   {slot.title} <span className="text-sm text-muted">· {slot.grams} г</span>
                 </h2>
-                <p className="text-xs text-muted">{slot.hint}</p>
+                <p className="text-xs text-muted">{slot.hint} — можно выбрать несколько</p>
                 {options.length === 0 ? (
                   <p className="mt-3 text-sm text-muted">
                     Подходящих продуктов нет — добавьте их в холодильник.
                   </p>
                 ) : (
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {options.map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        aria-pressed={picks[i] === p.name}
-                        onClick={() =>
-                          setPicks((prev) => ({
-                            ...prev,
-                            [i]: prev[i] === p.name ? null : p.name,
-                          }))
-                        }
-                        className={`min-h-10 rounded-full px-4 text-sm font-medium transition-colors active:scale-95 ${
-                          picks[i] === p.name
-                            ? "bg-sage-deep text-cream"
-                            : "border border-line bg-cream text-ink"
-                        }`}
-                      >
-                        {picks[i] === p.name ? `✓ ${p.name}` : p.name}
-                      </button>
-                    ))}
+                    {options.map((p) => {
+                      const active = picks[i]?.includes(p.name);
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() =>
+                            setPicks((prev) => {
+                              const current = prev[i] ?? [];
+                              return {
+                                ...prev,
+                                [i]: active
+                                  ? current.filter((n) => n !== p.name)
+                                  : [...current, p.name],
+                              };
+                            })
+                          }
+                          className={`min-h-10 rounded-full px-4 text-sm font-medium transition-transform active:scale-95 ${
+                            active
+                              ? "bg-sage-deep text-cream"
+                              : "border border-line bg-cream text-ink"
+                          }`}
+                        >
+                          {active ? `${p.name} ×` : p.name}
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
               </section>

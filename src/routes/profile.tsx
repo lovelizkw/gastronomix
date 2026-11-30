@@ -14,6 +14,7 @@ import { RedirectToSignIn } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { signOut } from "@/lib/auth/client";
 import {
+  deleteAccount,
   getPreferences,
   getProfile,
   getWeekKbju,
@@ -159,6 +160,33 @@ function ProfilePage() {
               >
                 Выйти из аккаунта
               </button>
+
+              {/* Опасная зона: удаление аккаунта — необратимо */}
+              <div className="mt-8 rounded-lg bg-blush/25 p-4">
+                <p className="text-sm font-medium text-ink">Удалить аккаунт</p>
+                <p className="mt-1 text-xs text-muted">
+                  Сотрёт все данные безвозвратно: продукты, рецепты, меню, историю чата.
+                </p>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    if (!window.confirm("Удалить аккаунт со ВСЕМИ данными? Это необратимо.")) return;
+                    setBusy(true);
+                    try {
+                      await deleteAccount();
+                      await signOut("/");
+                    } catch {
+                      setError("Не удалось удалить аккаунт");
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
+                  disabled={busy}
+                  className="mt-3 min-h-10 rounded-full border border-blush-deep px-4 text-xs font-medium text-blush-deep disabled:opacity-40"
+                >
+                  Удалить аккаунт навсегда
+                </button>
+              </div>
             </section>
 
             <section className="rounded-lg bg-paper p-6 md:p-8">

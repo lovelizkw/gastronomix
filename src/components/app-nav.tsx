@@ -18,19 +18,19 @@ export function AppNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   return (
-    <header className="bg-ink px-5 py-4 text-cream">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
+    <header className="bg-ink px-4 py-4 text-cream md:px-5">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <Link to="/" className="font-display text-sm tracking-[0.28em] uppercase">
           Gastronomix
         </Link>
-        <nav className="flex flex-wrap items-center gap-2 text-sm">
+        <nav className="no-scrollbar flex items-center gap-2 overflow-x-auto text-sm">
           {LINKS.map((link) => {
             const active = pathname === link.to || pathname.startsWith(`${link.to}/`);
             return (
               <Link
                 key={link.to}
                 to={link.to}
-                className={`min-h-11 rounded-full px-4 py-2 transition-colors ${
+                className={`min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 py-2 transition-transform duration-200 hover:scale-105 ${
                   active ? "bg-cream text-ink" : "border border-cream/40 text-cream hover:border-cream"
                 }`}
               >

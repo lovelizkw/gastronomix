@@ -152,3 +152,7 @@
   background: conic-gradient(#7e9854 calc(var(--p) * 1%), #f6f1e8 0);
 }
 
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+

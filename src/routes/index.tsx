@@ -121,7 +121,7 @@ function Hero() {
             <span className="size-2 rounded-full bg-sage-deep" />
             Цифровой холодильник с шеф-ИИ
           </span>
-          <h1 className="gx-rise mt-6 font-display text-6xl font-light leading-[0.9] tracking-tight text-ink md:text-7xl">
+          <h1 className="gx-rise mt-6 font-display text-5xl font-light leading-[0.9] tracking-tight text-ink sm:text-6xl md:text-7xl">
             Считает
             <span className="text-sage-deep"> калории.</span>
             <br />
@@ -136,19 +136,19 @@ function Hero() {
             посчитает КБЖУ, соберёт меню на неделю и список покупок. А шеф-ИИ
             подскажет, чем заменить сметану.
           </p>
-          <div className="gx-rise-3 mt-8 flex flex-wrap items-center gap-4">
+          <div className="gx-rise-3 mt-8">
             <Link
               to="/register"
-              className="flex min-h-12 items-center rounded-full bg-ink px-8 font-medium text-cream transition-transform hover:scale-[1.03]"
+              className="inline-flex min-h-14 items-center rounded-full bg-ink px-12 text-lg font-medium text-cream transition-transform hover:scale-[1.05]"
             >
-              Начать бесплатно
+              Попробовать
             </Link>
-            <Link
-              to="/login"
-              className="flex min-h-12 items-center rounded-full border border-line bg-paper px-8 font-medium text-ink"
-            >
-              Войти
-            </Link>
+            <p className="mt-4 text-xs text-muted">
+              Уже есть аккаунт?{" "}
+              <Link to="/login" className="underline">
+                Войти
+              </Link>
+            </p>
           </div>
           <p className="gx-rise-3 mt-5 flex items-center gap-2 text-xs text-muted">
             <span className="size-2 rounded-full bg-sage-deep" />
