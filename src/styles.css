@@ -156,3 +156,30 @@
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+
+/* Декор в духе CROISSANT LAB: вращающийся стикер, покачивание, дрейф капель */
+@keyframes gx-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.gx-spin {
+  animation: gx-spin 16s linear infinite;
+}
+@keyframes gx-wiggle {
+  0%,
+  100% { transform: rotate(8deg); }
+  50% { transform: rotate(-4deg); }
+}
+.gx-wiggle {
+  animation: gx-wiggle 5s ease-in-out infinite;
+}
+@keyframes gx-drift {
+  0%,
+  100% { transform: translate(0, 0); }
+  33% { transform: translate(14px, -10px); }
+  66% { transform: translate(-10px, 12px); }
+}
+.gx-drift {
+  animation: gx-drift 12s ease-in-out infinite;
+}
+

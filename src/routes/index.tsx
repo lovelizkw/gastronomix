@@ -97,13 +97,50 @@ function Home() {
   return (
     <main className="bg-cream text-ink">
       <Hero />
+      <WaveDivider />
       <Marquee />
       <Stats />
       <Calculator />
+      <WaveDivider flip />
       <Showcase />
       <Steps />
       <Invite />
     </main>
+  );
+}
+
+/** Круглый вращающийся стикер с текстом по окружности (CROISSANT LAB). */
+function BadgeStamp() {
+  return (
+    <div className="gx-spin relative size-28">
+      <svg viewBox="0 0 100 100" className="size-full">
+        <defs>
+          <path id="badge-circle" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+        </defs>
+        <circle cx="50" cy="50" r="49" className="fill-paper" />
+        <circle cx="50" cy="50" r="49" fill="none" stroke="#6f9b3c" strokeWidth="1.5" />
+        <text className="fill-sage-deep" style={{ fontSize: "10.5px", letterSpacing: "2.5px", fontWeight: 600 }}>
+          <textPath href="#badge-circle">СВЕЖО · ПО-ДОМАШНЕМУ · ПО СЧЁТУ ·</textPath>
+        </text>
+        <text x="50" y="57" textAnchor="middle" style={{ fontSize: "22px" }} className="fill-sage-deep">
+          ❋
+        </text>
+      </svg>
+    </div>
+  );
+}
+
+/** Волнистый разделитель секций (деталь CROISSANT LAB). */
+function WaveDivider({ flip = false, fill = "bg-sage-deep/10" }: { flip?: boolean; fill?: string }) {
+  return (
+    <div className={`relative h-16 overflow-hidden ${flip ? "rotate-180" : ""}`}>
+      <svg viewBox="0 0 1440 64" preserveAspectRatio="none" className="h-full w-full">
+        <path
+          d="M0,32 C240,64 480,0 720,32 C960,64 1200,0 1440,32 L1440,64 L0,64 Z"
+          className={fill}
+        />
+      </svg>
+    </div>
   );
 }
 
@@ -112,8 +149,13 @@ function Hero() {
   return (
     <section className="relative overflow-hidden rounded-b-[3rem] bg-sage-deep/10">
       <SiteNav />
-      <div className="pointer-events-none absolute -left-32 top-10 size-[26rem] rounded-[46%_54%_58%_42%/50%_42%_58%_50%] bg-sage/60" />
-      <div className="pointer-events-none absolute -right-40 -top-24 size-[30rem] rounded-[54%_46%_40%_60%/46%_58%_42%_54%] bg-blush/70" />
+      <div className="pointer-events-none absolute -left-32 top-10 size-[26rem] rounded-[46%_54%_58%_42%/50%_42%_58%_50%] bg-sage/60 gx-drift" />
+      <div className="pointer-events-none absolute -right-40 -top-24 size-[30rem] rounded-[54%_46%_40%_60%/46%_58%_42%_54%] bg-blush/70 gx-drift" style={{ animationDelay: "3s" }} />
+      {/* Конфетти-крошки в духе CROISSANT LAB */}
+      <span className="gx-float pointer-events-none absolute left-[12%] top-[22%] size-3 rounded-full bg-blush-deep/70" />
+      <span className="gx-float pointer-events-none absolute left-[42%] top-[14%] size-2 rounded-full bg-lilac-deep/60" style={{ animationDelay: "1.2s" }} />
+      <span className="gx-float pointer-events-none absolute right-[30%] bottom-[26%] size-2.5 rounded-full bg-sage-deep/50" style={{ animationDelay: "2s" }} />
+      <span className="gx-float pointer-events-none absolute left-[24%] bottom-[30%] size-2 rounded-full bg-lilac/80" style={{ animationDelay: "2.8s" }} />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-24 pt-28 md:grid-cols-2 md:px-10">
         <div>
@@ -206,9 +248,13 @@ function Hero() {
             aria-hidden
             className="gx-float-slow pointer-events-none absolute -left-4 bottom-6 hidden size-20 rounded-full object-cover shadow-lg md:block"
           />
-          <span className="gx-float absolute right-0 top-2 hidden rotate-12 rounded-full bg-blush px-4 py-2 text-xs font-semibold text-ink shadow-md md:block">
+          <span className="gx-wiggle absolute right-0 top-2 hidden rounded-full bg-blush px-4 py-2 text-xs font-semibold text-ink shadow-md md:block">
             формулы Миффлина
           </span>
+          {/* Вращающийся стикер (деталь CROISSANT LAB) */}
+          <div className="gx-float-slow pointer-events-none absolute -left-6 -top-6 hidden lg:block">
+            <BadgeStamp />
+          </div>
         </div>
       </div>
     </section>
