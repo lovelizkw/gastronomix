@@ -614,28 +614,47 @@ function Steps() {
 }
 
 function Invite() {
+  const { user } = useCurrentUserState();
+
   return (
     <section className="bg-sage-deep/10 px-5 py-24 text-center md:py-32">
       <Reveal>
         <p className="font-serif text-5xl text-sage-deep md:text-7xl">食</p>
         <h2 className="mx-auto mt-4 max-w-3xl font-display text-section font-light leading-[0.85] tracking-tight text-sage-deep">
-          ЗАЙДИТЕ
-          <br />
-          НА КУХНЮ
+          {user ? "КУХНЯ ЖДЁТ" : "ЗАЙДИТЕ НА КУХНЮ"}
         </h2>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <Link
-            to="/register"
-            className="flex min-h-12 items-center rounded-full bg-ink px-8 py-3 font-medium text-cream transition-transform hover:scale-[1.03]"
-          >
-            Создать аккаунт
-          </Link>
-          <Link
-            to="/login"
-            className="flex min-h-12 items-center rounded-full border border-line bg-paper px-8 py-3 font-medium text-ink"
-          >
-            Войти
-          </Link>
+          {user ? (
+            <>
+              <Link
+                to="/kitchen"
+                className="flex min-h-12 items-center rounded-full bg-ink px-8 py-3 font-medium text-cream transition-transform hover:scale-[1.03]"
+              >
+                Открыть кухню
+              </Link>
+              <Link
+                to="/menu"
+                className="flex min-h-12 items-center rounded-full border border-line bg-paper px-8 py-3 font-medium text-ink"
+              >
+                Меню на неделю
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/register"
+                className="flex min-h-12 items-center rounded-full bg-ink px-8 py-3 font-medium text-cream transition-transform hover:scale-[1.03]"
+              >
+                Создать аккаунт
+              </Link>
+              <Link
+                to="/login"
+                className="flex min-h-12 items-center rounded-full border border-line bg-paper px-8 py-3 font-medium text-ink"
+              >
+                Войти
+              </Link>
+            </>
+          )}
         </div>
       </Reveal>
     </section>
