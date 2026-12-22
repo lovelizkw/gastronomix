@@ -14,7 +14,7 @@ function RegisterPage() {
   const [busy, setBusy] = useState(false);
 
   if (isPending) return <main className="min-h-svh bg-sage" />;
-  if (user) return <Navigate to="/kitchen" />;
+  if (user) return <Navigate to="/preferences" />;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

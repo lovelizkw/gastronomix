@@ -31,7 +31,9 @@ export function AppNav() {
                 key={link.to}
                 to={link.to}
                 className={`min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 py-2 transition-transform duration-200 hover:scale-105 ${
-                  active ? "bg-cream text-ink" : "border border-cream/40 text-cream hover:border-cream"
+                  active
+                    ? "bg-cream text-ink"
+                    : "text-cream shadow-[inset_0_0_0_1px_rgba(253,246,233,0.4)] hover:shadow-[inset_0_0_0_1px_rgba(253,246,233,0.9)] hover:bg-cream/10"
                 }`}
               >
                 {link.label}

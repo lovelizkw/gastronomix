@@ -114,6 +114,8 @@ import { BadgeStamp, WaveDivider } from "@/components/page-decor";
 
 /** Герой в стиле Calorai/FatSecret: крупный заголовок + макет телефона. */
 function Hero() {
+  const { user } = useCurrentUserState();
+
   return (
     <section className="relative overflow-hidden rounded-b-[3rem] bg-sage-deep/10">
       <SiteNav />
@@ -147,18 +149,38 @@ function Hero() {
             подскажет, чем заменить сметану.
           </p>
           <div className="gx-rise-3 mt-8">
-            <Link
-              to="/register"
-              className="inline-flex min-h-14 items-center rounded-full bg-ink px-12 text-lg font-medium text-cream transition-transform hover:scale-[1.05]"
-            >
-              Попробовать
-            </Link>
-            <p className="mt-4 text-xs text-muted">
-              Уже есть аккаунт?{" "}
-              <Link to="/login" className="underline">
-                Войти
-              </Link>
-            </p>
+            {user ? (
+              <>
+                <Link
+                  to="/kitchen"
+                  className="inline-flex min-h-14 items-center rounded-full bg-ink px-12 text-lg font-medium text-cream transition-transform hover:scale-[1.05]"
+                >
+                  Открыть кухню
+                </Link>
+                <p className="mt-4 text-xs text-muted">
+                  Продолжить с того же места —{" "}
+                  <Link to="/menu" className="underline">
+                    меню на неделю
+                  </Link>{" "}
+                  уже ждёт
+                </p>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/register"
+                  className="inline-flex min-h-14 items-center rounded-full bg-ink px-12 text-lg font-medium text-cream transition-transform hover:scale-[1.05]"
+                >
+                  Попробовать
+                </Link>
+                <p className="mt-4 text-xs text-muted">
+                  Уже есть аккаунт?{" "}
+                  <Link to="/login" className="underline">
+                    Войти
+                  </Link>
+                </p>
+              </>
+            )}
           </div>
           <p className="gx-rise-3 mt-5 flex items-center gap-2 text-xs text-muted">
             <span className="size-2 rounded-full bg-sage-deep" />
