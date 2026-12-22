@@ -104,3 +104,119 @@ sequenceDiagram
   M-->>K: упорядоченный список
   K-->>U: сначала блюда из имеющихся продуктов
 ```
+
+## 4. Чат с шеф-ИИ (YandexGPT, Responses API)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor U as Пользователь
+  participant C as ChefChat (браузер)
+  participant SF as assistantChat (server function)
+  participant DB as PostgreSQL
+  participant LLM as YandexGPT<br/>(ai.api.cloud.yandex.net/v1/responses)
+
+  U->>C: Открытие чата
+  C->>SF: getChatHistory()
+  SF->>DB: последние 30 сообщений по user_id
+  DB-->>SF: история
+  SF-->>C: восстановленный диалог
+
+  U->>C: Вопрос («что приготовить на ужин?»)
+  C->>SF: assistantChat({ message, history })
+  SF->>DB: продукты + каталог пользователя
+  DB-->>SF: контекст (холодильник, названия рецептов)
+  SF->>LLM: POST /v1/responses<br/>instructions + input + history
+  alt Ошибка провайдера (401/402/429)
+    LLM-->>SF: ошибка
+    SF-->>C: понятное сообщение (ключ / баланс / лимит)
+  else Успех
+    LLM-->>SF: ответ модели
+    SF->>DB: insert chat_messages (user, assistant)
+    SF-->>C: reply
+    C-->>U: ответ шефа в чате
+  end
+
+  Note over U,DB: История диалога сохраняется по аккаунту<br/>и восстанавливается при следующем входе
+```
+
+## 5. Генерация рецептов в каталог (ИИ-каталог)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor U as Пользователь
+  participant G as Страница /grow
+  participant SF as generateRecipes / saveGeneratedRecipes
+  participant LLM as YandexGPT
+  participant DB as PostgreSQL
+
+  U->>G: Тема («ужин из курицы за 30 минут»)
+  G->>SF: generateRecipes({ theme })
+  SF->>LLM: POST /v1/responses (json)
+  LLM-->>SF: JSON с 5 рецептами
+  SF->>SF: zod-валидация + чистка названий ингредиентов
+  SF-->>G: 5 карточек-предпросмотров
+  U->>G: Отметка нужных → «Добавить в каталог»
+  G->>SF: saveGeneratedRecipes({ recipes })
+  SF->>DB: проверка дубликатов по названию
+  SF->>DB: insert recipes (user_id = автор,<br/>image = '', created_by_ai = true)
+  SF-->>G: список добавленных
+  G-->>U: подтверждение; карточки с чипсом «ИИ»<br/>и заглушкой «Фото пока нет»
+```
+
+## 6. Импорт рецепта по ссылке (парсер + ИИ-fallback)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor U as Пользователь
+  participant F as RecipeForm (браузер)
+  participant P as importRecipeFromUrl (парсер)
+  participant L as importRecipeWithLlm (YandexGPT)
+  participant S as Сайт-источник
+
+  U->>F: URL рецепта → «Импортировать»
+  F->>P: importRecipeFromUrl({ url })
+  P->>S: fetch HTML
+  alt Сайт недоступен / разметки нет
+    S-->>P: ошибка или нет JSON-LD
+    P-->>F: null → включается fallback
+    F->>L: importRecipeWithLlm({ url })
+    L->>S: повторное чтение страницы
+    L->>LLM: текст страницы → JSON рецепта
+    LLM-->>L: { title, ingredients, instructions }
+    L-->>F: нормализованный рецепт
+  else Разметка schema.org найдена
+    S-->>P: JSON-LD Recipe
+    P-->>F: { title, ingredients, instructions }
+  end
+  F-->>U: форма заполнена (после fallback — пометка «распознан шеф-ИИ»)
+```
+
+## 7. Автосписание продуктов после готовки
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor U as Пользователь
+  participant R as Страница рецепта
+  participant SF as cookRecipe (server function)
+  participant DB as PostgreSQL
+
+  U->>R: «Я приготовил это»
+  R->>SF: cookRecipe({ id })
+  SF->>DB: рецепт + продукты пользователя
+  DB-->>SF: ингредиенты (name, amount) + продукты (qty)
+  SF->>SF: parseAmount для каждой пары,<br/>поиск совпадений по названию
+  alt Продукт не найден
+    SF-->>R: missing (в отчёт)
+  else Единицы не совпадают (шт ≠ г)
+    SF-->>R: skipped (в отчёт, продукт не изменяется)
+  else Успешное вычитание
+    SF->>DB: update products (остаток) / delete при нуле
+    SF->>DB: insert product_events (cooked) + cook_log (рецепт, КБЖУ)
+    SF-->>R: { used, missing, skipped }
+  end
+  R-->>U: отчёт «Списано: …» + обновление аналитики «Ноль отходов»
+```
